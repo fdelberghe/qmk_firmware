@@ -10,8 +10,8 @@
 
 enum layer_number {
   QWERTY = 0,
-  EXT,
   SYM,
+  EXT,
   NAV,
   FUNC,
   NUM,
@@ -111,18 +111,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                             KC_LSFT, LA_SYM,        LA_EXT,  KC_SPC
 ),
 
-[EXT] = LAYOUT(
-  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,
-  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,       KC_BSPC, OS_SFT,  OS_CMD,  OS_ALT,  OS_CTL,
-  KC_BRID, KC_BRIU, KC_PIPE, XXXXXXX, XXXXXXX,      KC_VOLD, KC_VOLU, KC_MPLY, KC_MNXT, CW_TOGG,
-                             KC_DOT,  LA_SYM,       _______, _______
-),
-
 [SYM] = LAYOUT(
   KC_EXLM, KC_AT,   KC_LCBR, KC_RCBR, KC_PERC,      KC_CIRC, KC_LBRC, KC_RBRC, KC_DLR,  KC_DQUO,
   OS_CTL,  OS_ALT,  OS_CMD,  OS_SFT,  KC_HASH,      KC_ASTR, KC_LPRN, KC_RPRN, KC_UNDS, KC_COLN,
   KC_GRV,  KC_TILD, KC_BSLS, KC_AMPR, KC_PLUS,      KC_MINS, KC_EQL,  KC_LT,   KC_GT,   KC_QUOT,
                              KC_UNDO,  _______,      LA_EXT,  KC_SPTL
+),
+
+[EXT] = LAYOUT(
+  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,
+  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,       KC_BSPC, OS_SFT,  OS_CMD,  OS_ALT,  OS_CTL,
+  KC_BRID, KC_BRIU, KC_PIPE, XXXXXXX, XXXXXXX,      KC_VOLD, KC_VOLU, KC_MPLY, KC_MNXT, CW_TOGG,
+                             KC_DOT,  LA_SYM,       _______, _______
 ),
 
 [NAV] = LAYOUT(
@@ -134,16 +134,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [FUNC] = LAYOUT(
   KC_PGUP, KC_PGDN, S_TAB,   SW_WIN,  SW_TAB,       KC_HOME, DST_PV,  DST_NX,  KC_END,  KC_F12,
-  OS_CTL,  OS_ALT,  OS_CMD,  OS_SFT,  QK_REP,      KC_LEFT, KC_DOWN, KC_UP,   KC_RIGHT,KC_F11,
+  OS_CTL,  OS_ALT,  OS_CMD,  OS_SFT,  QK_REP,       KC_LEFT, KC_DOWN, KC_UP,   KC_RIGHT,KC_F11,
   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,        KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,
                              XXXXXXX, _______,      _______, XXXXXXX
 ),
 
 [NUM] = LAYOUT(
   KC_SLSH, KC_7,    KC_8,    KC_9,    KC_ASTR,      _______, _______, _______, _______, _______,
-  KC_BSPC, KC_4,    KC_5,    KC_6,    KC_MINS,      TG(NUM), _______, _______, _______, _______,
+  KC_BSPC, KC_4,    KC_5,    KC_6,    KC_MINS,      TG(NUM), _______, _______, _______, KC_COLN,
   KC_DEL,  KC_1,    KC_2,    KC_3,    KC_PLUS,      _______, _______, _______, _______, _______,
-                             KC_DOT,  KC_0,       TG(NUM), _______
+                             KC_DOT,  KC_0,         TG(NUM), _______
 )
 
 };
