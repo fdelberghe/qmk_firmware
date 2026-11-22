@@ -5,14 +5,12 @@
 // Control/Escape and Navigation layer tap
 #define ESC_CTL LCTL_T(KC_ESC)
 #define GRV_CTL LCTL_T(KC_GRV)
-#define ESC_NAV LT(NAV, KC_ESC)
 #define SFT_BSC MT(MOD_LSFT, KC_BSPC)
 
 enum layer_number {
   QWERTY = 0,
   SYM,
   EXT,
-  NAV,
   FUNC,
   NUM,
 };
@@ -22,7 +20,6 @@ enum layer_number {
 #define LA_FUN MO(FUNC)
 #define LA_NUM MO(NUM)
 #define TT_NUM TT(NUM)
-#define TT_NAV TT(NAV)
 
 enum keycodes {
 //     // Custom oneshot mod implementation with no timers.
@@ -64,8 +61,6 @@ const uint16_t PROGMEM ent_combo[] = {KC_K, KC_L, COMBO_END};
 const uint16_t PROGMEM bsp_combo[] = {KC_J, KC_K, COMBO_END};
 const uint16_t PROGMEM del_combo[] = {KC_RPRN, KC_UNDS, COMBO_END};
 const uint16_t PROGMEM pipe_combo[] = {KC_TILD, KC_BSLS, COMBO_END};
-// NAV combo disabled: FUNC layer covers most of its functionality
-// const uint16_t PROGMEM nav_combo[] = {KC_A, KC_S, COMBO_END};
 const uint16_t PROGMEM num_combo[] = {KC_Z, KC_X, COMBO_END};
 // same physical keys (Z+X) while on the NUM layer, where they are DEL and 1
 const uint16_t PROGMEM num_off_combo[] = {KC_DEL, KC_1, COMBO_END};
@@ -82,7 +77,6 @@ combo_t key_combos[] = {
     COMBO(bsp_combo, KC_BSPC),
     COMBO(del_combo, KC_DEL),
     COMBO(pipe_combo, KC_PIPE),
-    // COMBO(nav_combo, TT_NAV),
     COMBO(num_combo, TG(NUM)),
     COMBO(num_off_combo, TG(NUM)),
     COMBO(mute_combo, KC_MUTE),
@@ -115,21 +109,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_EXLM, KC_AT,   KC_LCBR, KC_RCBR, KC_PERC,      KC_CIRC, KC_LBRC, KC_RBRC, KC_DLR,  KC_DQUO,
   OS_CTL,  OS_ALT,  OS_CMD,  OS_SFT,  KC_HASH,      KC_ASTR, KC_LPRN, KC_RPRN, KC_UNDS, KC_COLN,
   KC_GRV,  KC_TILD, KC_BSLS, KC_AMPR, KC_PLUS,      KC_MINS, KC_EQL,  KC_LT,   KC_GT,   KC_QUOT,
-                             KC_UNDO,  _______,      LA_EXT,  KC_SPTL
+                             KC_UNDO,  _______,     LA_EXT,  KC_SPTL
 ),
 
 [EXT] = LAYOUT(
   KC_1,    KC_2,    KC_3,    KC_4,    KC_5,         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,
   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,       KC_BSPC, OS_SFT,  OS_CMD,  OS_ALT,  OS_CTL,
-  KC_BRID, KC_BRIU, KC_PIPE, XXXXXXX, XXXXXXX,      KC_VOLD, KC_VOLU, KC_MPLY, KC_MNXT, CW_TOGG,
-                             KC_DOT,  LA_SYM,       _______, _______
-),
-
-[NAV] = LAYOUT(
-  _______, _______, _______, _______, _______,      KC_HOME, DST_PV,  DST_NX,  KC_END,  _______,
-  TG(NAV), _______, SW_TAB,  SW_WIN,  QK_REP,       KC_LEFT, KC_DOWN, KC_UP,   KC_RIGHT,KC_BSPC,
-  _______, KC_CUT,  KC_COPY, KC_PSTE, _______,      KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______,
-                             KC_BSPC, KC_DEL,       TG(NAV), XXXXXXX
+  KC_BRID, KC_BRIU, KC_PIPE, XXXXXXX, XXXXXXX,      KC_VOLD, KC_VOLU, KC_MPLY, KC_MNXT, _______,
+                             KC_DOT,  LA_SYM,       _______, CW_TOGG
 ),
 
 [FUNC] = LAYOUT(
