@@ -114,8 +114,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [EXT] = LAYOUT(
   KC_1,    KC_2,    KC_3,    KC_4,    KC_5,         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,
-  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_REP,       KC_BSPC, OS_SFT,  OS_CMD,  OS_ALT,  OS_CTL,
-  KC_BRID, KC_BRIU, KC_PIPE, XXXXXXX, XXXXXXX,      KC_VOLD, KC_VOLU, KC_MPLY, KC_MNXT, _______,
+  OS_CTL,  OS_ALT,  OS_CMD,  OS_SFT,  QK_REP,       KC_BSPC, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+  KC_BRID, KC_BRIU, XXXXXXX, XXXXXXX, XXXXXXX,      KC_VOLD, KC_VOLU, KC_MPLY, KC_MNXT, _______,
                              KC_DOT,  LA_SYM,       _______, CW_TOGG
 ),
 
@@ -128,8 +128,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [NUM] = LAYOUT(
   KC_SLSH, KC_7,    KC_8,    KC_9,    KC_ASTR,      _______, _______, _______, _______, _______,
-  KC_BSPC, KC_4,    KC_5,    KC_6,    KC_MINS,      TG(NUM), _______, _______, _______, KC_COLN,
-  KC_DEL,  KC_1,    KC_2,    KC_3,    KC_PLUS,      _______, _______, _______, _______, _______,
+  KC_COLN, KC_4,    KC_5,    KC_6,    KC_MINS,      TG(NUM), _______, _______, _______, KC_COLN,
+  TG(NUM), KC_1,    KC_2,    KC_3,    KC_PLUS,      _______, _______, _______, _______, _______,
                              KC_DOT,  KC_0,         TG(NUM), _______
 )
 
